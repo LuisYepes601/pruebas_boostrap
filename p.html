@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestionar Categorías</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .categorias {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      background: #f9f9f9;
+      transform: scale(1.03);
+    }
+
+    .acciones {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-editar { background: #4caf50; color: white; }
+    .btn-eliminar { background: #f44336; color: white; }
+    .btn-guardar { background: #2196f3; color: white; }
+    .btn-cancelar { background: gray; color: white; }
+
+    .editor {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .editor input {
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gestionar Categorías</h1>
+
+  <div class="panel">
+    <div class="categorias">
+      <!-- Ejemplo: card con la PK en data-id -->
+      <div class="card" data-id="1" data-nombre="Bebidas">
+        <h3>Bebidas</h3>
+        <div class="acciones">
+          <button class="btn-editar">Editar</button>
+          <button class="btn-eliminar">Eliminar</button>
+        </div>
+      </div>
+
+      <div class="card" data-id="2" data-nombre="Postres">
+        <h3>Postres</h3>
+        <div class="acciones">
+          <button class="btn-editar">Editar</button>
+          <button class="btn-eliminar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aquí aparece el input dinámico cuando se edita -->
+    <div class="editor" id="editor"></div>
+  </div>
+
+  <script>
+    const editor = document.getElementById("editor");
+
+    document.querySelectorAll(".btn-editar").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        const id = card.dataset.id;
+        const nombre = card.dataset.nombre;
+
+        editor.innerHTML = `
+          <input type="text" value="${nombre}" />
+          <button class="btn-guardar" onclick="guardar(${id})">Guardar</button>
+          <button class="btn-cancelar" onclick="cancelar()">Cancelar</button>
+        `;
+      });
+    });
+
+    function guardar(id) {
+      alert("Guardar cambios de la categoría con ID: " + id);
+      cancelar();
+    }
+
+    function cancelar() {
+      editor.innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
